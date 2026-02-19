@@ -7,14 +7,15 @@ import config
 TOKEN = config.TOKEN 
 
 # The IDs of the 3 spam channels in aZapatos's server
-CHANNEL_IDS = ["1471337996308582420", "1333653684890108006", "1056292681011175552"] 
+CHANNEL_MAP = [
+    ("1471337996308582420", ":centio:"), 
+    ("1333653684890108006", "Fr"),
+    ("1056292681011175552", ":mspaintshoe:")] 
 
-MESSAGE = "Ant's Automated Update: Staying Sharp and Coding."
-
-def send_message(channel_id):
+def send_message(channel_id, message):
     url = f"https://discord.com/api/v9/channels/{channel_id}/messages"
     headers = {"Authorization": TOKEN}
-    payload = {"content": MESSAGE}
+    payload = {"content": message}
     
     try:
         r = requests.post(url, headers=headers, json=payload)
@@ -29,9 +30,9 @@ def send_message(channel_id):
 print("Bot active. Press Ctrl+C to stop.")
 
 while True:
-    for channel in CHANNEL_IDS:
-        send_message(channel)
+    for channel, message in CHANNEL_MAP:
+        send_message(channel, message)
         time.sleep(2) # Short 2-second gap between channels to avoid being flagged
     
     print("Cycle complete. Waiting 30 minutes...")
-    time.sleep(1800) # 1800 seconds = 30 minutes
+    time.sleep(1802) # 1802 seconds = 30 minutes 2 seconds
