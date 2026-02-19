@@ -1,10 +1,15 @@
 import requests
 import time
-import config
+import sys
 
 # --- CONFIGURATION ---
-# Treat this like a password. Do NOT share it!
-TOKEN = config.TOKEN 
+# Safety logic to prevent token leaks in tracebacks
+try:
+    import config
+    TOKEN = config.TOKEN
+except Exception:
+    print("Error: Could not load config.py. Make sure the file exists and is formatted correctly.")
+    sys.exit(1)
 
 # The IDs of the 3 spam channels in aZapatos's server
 CHANNEL_MAP = [
