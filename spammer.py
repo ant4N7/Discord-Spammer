@@ -8,9 +8,9 @@ TOKEN = config.TOKEN
 
 # The IDs of the 3 spam channels in aZapatos's server
 CHANNEL_MAP = [
-    ("1471337996308582420", ":centio:"), 
+    ("1471337996308582420", "<:centio:1330091423373987911>"), 
     ("1333653684890108006", "Fr"),
-    ("1056292681011175552", ":mspaintshoe:")] 
+    ("1056292681011175552", "<:mspaintshoe:1134242442971983873>")] 
 
 def send_message(channel_id, message):
     url = f"https://discord.com/api/v9/channels/{channel_id}/messages"
