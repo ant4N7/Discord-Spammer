@@ -1,0 +1,9 @@
+# Ignore the configuration file containing my Discord Token
+config.py
+
+# Ignore Python's temporary "compiled" files
+__pycache__/
+*.pyc
+
+# Ignore environment variables
+.env

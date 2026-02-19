@@ -1,12 +1,13 @@
 import requests
 import time
+import config
 
 # --- CONFIGURATION ---
 # Treat this like a password. Do NOT share it!
-TOKEN = "PASTE_YOUR_TOKEN_HERE" 
+TOKEN = config.TOKEN 
 
 # The IDs of the 3 spam channels in aZapatos's server
-CHANNEL_IDS = ["ID_1", "ID_2", "ID_3"] 
+CHANNEL_IDS = ["1471337996308582420", "1333653684890108006", "1056292681011175552"] 
 
 MESSAGE = "Ant's Automated Update: Staying Sharp and Coding."
 
