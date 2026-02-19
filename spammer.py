@@ -1,4 +1,4 @@
-import requests
+﻿import requests
 import time
 import sys
 
@@ -33,11 +33,13 @@ def send_message(channel_id, message):
 
 # --- THE MAIN LOOP ---
 print("Bot active. Press Ctrl+C to stop.")
-
-while True:
-    for channel, message in CHANNEL_MAP:
-        send_message(channel, message)
-        time.sleep(2) # Short 2-second gap between channels to avoid being flagged
-    
-    print("Cycle complete. Waiting 30 minutes...")
-    time.sleep(1802) # 1802 seconds = 30 minutes 2 seconds
+try:
+    while True:
+        for channel, message in CHANNEL_MAP:
+            send_message(channel, message)
+            time.sleep(2) # Short 2-second gap between channels to avoid being flagged
+        
+        print(f"Cycle complete at {time.strftime('%H:%M:%S')}. Waiting 30 minutes...")
+        time.sleep(1802) # 1802 seconds = 30 minutes 2 seconds
+except KeyboardInterrupt:
+    print("\n[!] Ant's Bot is shutting down. Stay sharp! 🤠")
